@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل العملاء - مصر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12335f">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADyUlEQVR4nO3d3Y3bRhhAUTlIBU4pTj92aSkoraSHPAgwBMv64xU5o8E5rwZEfuPLWa4gcb98/fb9BFv9MfoE+GwCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiI5M/RJ/Ca//7959Y//fX3j+POI1tmkC9fv30ffQ4P3FnrW+b8P1hmkEtTB7RhxS/Ns/rLDHJt0oDiil8au/rLDHLLjAFtuz+Y8K5imUHumCugW2v30sK95UWiZQZ5aKKAfrtemxfrva828NADB3nGLAFdL9Nb1minlz3+iMcP8qQp3kjcb3WuX+eNd7XXlhnkeeN3oF8WYqcL64CjLDPIS6bYgX7abzkOXuhlBnlocECj9uG3H3eZQV41MqCDd+NfXv+NS7/MIBvM8iPsmJ35gKMsM8iThgU0fO991zksM8g2U+xAR15Pux5rmUGeNyagGa7as3gmywyy2fgd6PgraacjLjPIS8YHxEcTEMmAgC5/Wo/ahC+Pu/nuYZlBCjsQyYd9K2Mn8/wy9XHsQCQCIhEQiXug02nr71DunE52ICIBkQwIaPh7X6c3vQe4zCCFHYhEQCTjAzp+89/piMsM8pIxAc3wQZazeCbLDLLZ+B3odOyVdPA3U9c41h3DAprh2n3LOSwzyDZT7ECno66nA46yzCBPGhnQwV+Q2+/rf8sMssHgHWiGD/LN+YKTH/enWX6Ene137R685y8zyEPjH+9y2vnpSUc+mmmZQZ43xQ6039OTDl70ZQZ53hQ70NkyjxZcZpBnTBTQaaGHmy4zyENzBXS2zOOVlxnkjhkDOi30gPdlBrll0oDOlvkTE8sMcm3qgM6W+SM3ywxy6QMCuvRZ9wd3LDPIhwXEbKZ4I5HPJSASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQy3YPGZ/vu94Sm+syrHYhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE4gFTJHYgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCT/A44BTgpQi357AAAAAElFTkSuQmCC">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f3f6fb;color:#12233f;font-size:18px}
+header{background:#12335f;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0 0 10px;font-size:21px}
+.bar{display:flex;gap:8px}
+input[type=search],input[type=text],textarea{width:100%;padding:12px;font-size:18px;border:1px solid #b8c4d8;border-radius:10px;font-family:inherit}
+button{font-family:inherit;font-size:18px;border:0;border-radius:10px;padding:12px 16px;background:#12335f;color:#fff}
+button.sec{background:#dfe7f3;color:#12335f}
+button.red{background:#b3261e}
+.wrap{padding:12px 14px 90px;max-width:640px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:10px;margin:10px 0;display:flex;gap:12px;align-items:center;box-shadow:0 1px 3px #0002}
+.card img{width:72px;height:72px;object-fit:cover;border-radius:8px;background:#e6ebf3;flex:none}
+.card .t{font-weight:700}
+.card .n{color:#5b6b85;font-size:15px}
+.fab{position:fixed;bottom:16px;inset-inline-start:16px;border-radius:30px;padding:16px 22px;box-shadow:0 3px 8px #0004}
+.sheet{position:fixed;inset:0;background:#f3f6fb;overflow:auto;padding:14px;z-index:10;display:none}
+.sheet.on{display:block}
+.sheet .in{max-width:640px;margin:auto}
+label{display:block;margin:14px 0 6px;font-weight:700}
+.prev{width:100%;max-height:60vh;object-fit:contain;background:#dfe7f3;border-radius:10px;margin-top:10px}
+.row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.row button{flex:1}
+.empty{text-align:center;color:#5b6b85;margin-top:40px}
+.msg{font-size:15px;color:#5b6b85;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>سجل العملاء - مصر <small style="font-size:13px;font-weight:400;opacity:.8">نسخة 3</small></h1>
+  <div class="bar"><input type="search" id="q" placeholder="ابحث بالاسم أو رقم الموبايل" aria-label="بحث" enterkeyhint="search" autocomplete="off"><button id="sb" aria-label="بحث" style="padding:10px 14px">🔍</button><button id="xb" class="sec" aria-label="مسح البحث" style="padding:10px 14px" hidden>✕</button></div>
+</header>
+<div class="wrap">
+  <div id="list"></div>
+  <div class="row"><button class="sec" id="exp">حفظ نسخة احتياطية</button><button class="sec" id="impb">استرجاع نسخة</button></div>
+  <input type="file" id="imp" accept=".json,application/json" hidden>
+  <div class="msg" id="stat"></div>
+  <div class="msg">البيانات والصور محفوظة على تليفونك بس. لو مسحت بيانات المتصفح هتضيع، فاعمل نسخة احتياطية من وقت لوقت.</div>
+</div>
+<button class="fab" id="add">+ عميل جديد</button>
+
+<div class="sheet" id="form"><div class="in">
+  <h2 id="ft">عميل جديد</h2>
+  <label for="name">اسم العميل</label>
+  <input type="text" id="name" autocomplete="off">
+  <label for="phone">رقم الموبايل (اختياري)</label>
+  <input type="text" id="phone" inputmode="tel" autocomplete="off" dir="ltr" style="text-align:right">
+  <label for="note">ملاحظة (اختياري)</label>
+  <textarea id="note" rows="2"></textarea>
+  <label>صورة كارت الكشف</label>
+  <div class="row">
+    <button class="sec" id="cam">📷 تصوير بالكاميرا</button>
+    <button class="sec" id="gal">🖼️ من المعرض</button>
+  </div>
+  <input type="file" id="fcam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fgal" accept="image/*" hidden>
+  <img class="prev" id="prev" alt="" hidden>
+  <div class="msg" id="fmsg"></div>
+  <div class="row"><button id="save">حفظ</button><button class="sec" id="cancel">إلغاء</button></div>
+  <div class="row"><button class="red" id="del" hidden>مسح العميل</button></div>
+</div></div>
+
+<div class="sheet" id="view"><div class="in">
+  <h2 id="vt"></h2><div class="msg" id="vp"></div><div class="msg" id="vn"></div>
+  <img class="prev" id="vimg" alt="كارت الكشف" style="max-height:none">
+  <div class="row"><button id="vedit">تعديل</button><button class="sec" id="vclose">رجوع</button></div>
+</div></div>
+
+<script>
+(function(){
+var DB='customers.egypt.v1', ST='c', db, rows=[], editing=null, pendingBlob=null, keepBlob=null;
+var $=function(i){return document.getElementById(i)};
+function open(){return new Promise(function(res,rej){var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST,{keyPath:'id'})};r.onsuccess=function(){db=r.result;res()};r.onerror=function(){rej(r.error)}})}
+function tx(m,f){return new Promise(function(res,rej){var t=db.transaction(ST,m),s=t.objectStore(ST),q=f(s);t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)};t.onabort=function(){rej(t.error)}})}
+function all(){return tx('readonly',function(s){return s.getAll()}).then(function(a){rows=a.sort(function(x,y){return y.at-x.at})})}
+function digits(s){return (s||'').replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/[^0-9+]/g,'')}
+function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
+var urls=[];
+function render(){
+  urls.forEach(URL.revokeObjectURL);urls=[];
+  var q=norm($('q').value),qd=digits($('q').value),L=$('list');L.innerHTML='';
+  var f=rows.filter(function(r){return !q||norm(r.name).indexOf(q)>=0||norm(r.note).indexOf(q)>=0||(qd&&digits(r.phone).indexOf(qd)>=0)});
+  $('stat').textContent=rows.length?('عدد العملاء: '+rows.length+(q?' | نتيجة البحث: '+f.length:'')):'';
+  if(!f.length){L.innerHTML='<div class="empty">'+(rows.length?'مفيش عميل بالاسم ده':'لسه مفيش عملاء. دوس "+ عميل جديد"')+'</div>';return}
+  f.forEach(function(r){
+    var d=document.createElement('div');d.className='card';
+    var u=URL.createObjectURL(r.photo);urls.push(u);
+    var im=document.createElement('img');im.src=u;im.alt='';
+    var w=document.createElement('div');
+    var t=document.createElement('div');t.className='t';t.textContent=r.name;
+    var n=document.createElement('div');n.className='n';n.textContent=[r.phone,r.note].filter(Boolean).join(' | ');n.dir='auto';
+    w.appendChild(t);w.appendChild(n);d.appendChild(im);d.appendChild(w);
+    d.onclick=function(){show(r)};L.appendChild(d)
+  })
+}
+var vurl;
+function show(r){editing=r;if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(r.photo);$('vt').textContent=r.name;var vp=$('vp');vp.textContent='';if(r.phone){var a=document.createElement('a');a.href='tel:'+digits(r.phone);a.textContent='📞 '+r.phone;a.style.cssText='font-size:20px;color:#12335f;font-weight:700';a.dir='ltr';vp.appendChild(a)}$('vn').textContent=r.note||'';$('vimg').src=vurl;$('view').classList.add('on')}
+function openForm(r){
+  editing=r||null;pendingBlob=null;keepBlob=r?r.photo:null;
+  $('ft').textContent=r?'تعديل العميل':'عميل جديد';
+  $('name').value=r?r.name:'';$('note').value=r?(r.note||''):'';$('phone').value=r?(r.phone||''):'';
+  $('fmsg').textContent='';$('del').hidden=!r;
+  var p=$('prev');if(r){p.src=URL.createObjectURL(r.photo);p.hidden=false}else{p.hidden=true;p.removeAttribute('src')}
+  $('form').classList.add('on');
+}
+function picked(e){var f=e.target.files&&e.target.files[0];if(!f)return;
+  shrink(f).then(function(b){pendingBlob=b;var p=$('prev');p.src=URL.createObjectURL(b);p.hidden=false;$('fmsg').textContent=''}).catch(function(){$('fmsg').textContent='مقدرتش أقرأ الصورة، جرب صورة تانية'});
+  e.target.value=''}
+function shrink(file){return new Promise(function(res,rej){
+  var img=new Image(),u=URL.createObjectURL(file);
+  img.onload=function(){var m=1600,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',0.85)};
+  img.onerror=function(){rej()};img.src=u})}
+function save(){
+  var name=$('name').value.trim(),ph=pendingBlob||keepBlob;
+  if(!name){$('fmsg').textContent='اكتب اسم العميل';return}
+  if(!ph){$('fmsg').textContent='صوّر كارت الكشف أو اختار صورة';return}
+  var rec={id:editing?editing.id:('c'+Date.now()+Math.random().toString(36).slice(2,6)),name:name,phone:$('phone').value.trim(),note:$('note').value.trim(),photo:ph,at:editing?editing.at:Date.now()};
+  return tx('readwrite',function(s){return s.put(rec)}).then(all).then(function(){render();$('form').classList.remove('on');$('view').classList.remove('on')},function(){$('fmsg').textContent='مقدرتش أحفظ. ممكن المتصفح مانع التخزين أو المساحة مليانة'})
+}
+function del(){if(!editing)return;if(!$('del').dataset.sure){$('del').dataset.sure=1;$('del').textContent='دوس تاني للتأكيد';return}
+  delete $('del').dataset.sure;$('del').textContent='مسح العميل';
+  return tx('readwrite',function(s){return s.delete(editing.id)}).then(all).then(function(){render();$('form').classList.remove('on');$('view').classList.remove('on')})}
+function b2d(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(f.result)};f.readAsDataURL(b)})}
+function exp(){return Promise.all(rows.map(function(r){return b2d(r.photo).then(function(d){return {id:r.id,name:r.name,phone:r.phone||'',note:r.note||'',at:r.at,photo:d}})})).then(function(a){
+  var b=new Blob([JSON.stringify({v:2,customers:a})],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');
+  l.href=u;l.download='customers-backup-v3-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();$('stat').textContent='تم حفظ النسخة الاحتياطية ('+a.length+' عميل). ابعتها لنفسك على واتساب مثلا.';return a})}
+function imp(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var j=JSON.parse(t);return Promise.all(j.customers.map(function(c){return fetch(c.photo).then(function(r){return r.blob()}).then(function(b){return tx('readwrite',function(s){return s.put({id:c.id,name:c.name,phone:c.phone||'',note:c.note||'',at:c.at||Date.now(),photo:b})})})}))}).then(all).then(function(){render();$('stat').textContent='تم الاسترجاع'}).catch(function(){$('stat').textContent='الملف ده مش نسخة احتياطية صحيحة'});e.target.value=''}
+function doSearch(){$('xb').hidden=!$('q').value;render()}
+$('q').addEventListener('input',doSearch);$('q').addEventListener('keyup',doSearch);$('q').addEventListener('search',doSearch);$('q').addEventListener('compositionend',doSearch);
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doSearch();$('q').blur()}});
+$('sb').onclick=function(){doSearch();$('q').blur();var c=document.querySelector('.card');if(c)c.scrollIntoView({block:'center'})};
+$('xb').onclick=function(){$('q').value='';doSearch();$('q').focus()};
+$('add').onclick=function(){openForm()};
+$('cam').onclick=function(){$('fcam').click()};$('gal').onclick=function(){$('fgal').click()};
+$('fcam').onchange=picked;$('fgal').onchange=picked;
+$('save').onclick=save;$('cancel').onclick=function(){$('form').classList.remove('on')};
+$('del').onclick=del;
+$('vclose').onclick=function(){$('view').classList.remove('on')};$('vedit').onclick=function(){openForm(editing)};
+$('exp').onclick=exp;$('impb').onclick=function(){$('imp').click()};$('imp').onchange=imp;
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+open().then(all).then(render).catch(function(){$('list').innerHTML='<div class="empty">المتصفح مانع التخزين. افتح الملف من Chrome مباشرة.</div>'});
+window.__t={open:open,all:all,render:render,tx:tx,rows:function(){return rows},shrink:shrink,exp:exp,openForm:openForm,save:save,del:del,setPending:function(b){pendingBlob=b},show:show,getEditing:function(){return editing}};
+})();
+</script>
+</body>
+</html>
