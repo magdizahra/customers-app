@@ -54,7 +54,7 @@
 
   function say(t) { status.textContent = t; }
   function toOpener(code) {
-    try { if (window.opener) window.opener.postMessage({ type: 'mz-scan', code: String(code) }, '*'); } catch (e) {}
+    try { if (window.opener) window.opener.postMessage({ type: 'mz-scan', code: String(code) }, '*'); } catch (e) {} try { if (navigator.clipboard) navigator.clipboard.writeText(String(code)); } catch (e) {}
   }
   function stopCam() {
     if (timer) { clearInterval(timer); timer = null; }
@@ -68,7 +68,7 @@
     result.classList.remove('hidden');
     codeBox.textContent = code;
     toOpener(code);
-    say('اتقري الباركود. لو برنامج المحل مفتوح في الصفحة التانية، الرقم اتبعت لوحده.');
+    say('اتقري الباركود. الرقم بيتبعت لبرنامج المحل لوحده، ومتنسخ كمان: لو ملقتوش اتكتب هناك، ارجع للبرنامج والصق الرقم.');
   }
   function startDetect() {
     if ('BarcodeDetector' in window) {
@@ -119,7 +119,7 @@
     var c = codeBox.textContent.trim();
     if (!c) return;
     toOpener(c);
-    say('اتبعت. ممكن تقفل الصفحة دي دلوقتي.');
+    say('اتبعت واتنسخ. لو مظهرش في البرنامج، ارجع له والصق الرقم.');
   });
   document.getElementById('again').addEventListener('click', startCam);
   document.getElementById('msend').addEventListener('click', function () {
