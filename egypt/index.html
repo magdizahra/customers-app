@@ -152,7 +152,7 @@ $('fcam').onchange=picked;$('fgal').onchange=picked;
 $('save').onclick=save;$('cancel').onclick=function(){$('form').classList.remove('on')};
 $('del').onclick=del;
 
-function wrapT(c,t,x,y,w,lh){var words=String(t).split(/\s+/),line='',ys=y;words.forEach(function(wd){var tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w&&line){c.fillText(line,x,ys);line=wd;ys+=lh}else line=tt});if(line){c.fillText(line,x,ys);ys+=lh}return ys}
+function wrapT(c,t,x,y,w,lh){var words=String(t).replace(/[+\-\u2212]?\d+(?:[.,\/]\d+)*/g,function(m){return '\u2066'+m+'\u2069'}).split(/\s+/),line='',ys=y;words.forEach(function(wd){var tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w&&line){c.fillText(line,x,ys);line=wd;ys+=lh}else line=tt});if(line){c.fillText(line,x,ys);ys+=lh}return ys}
 function cardBlob(r){return new Promise(function(res,rej){
   var u=URL.createObjectURL(r.photo),im=new Image();
   im.onerror=function(){URL.revokeObjectURL(u);rej()};
