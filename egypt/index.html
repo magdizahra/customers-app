@@ -32,6 +32,8 @@ label{display:block;margin:14px 0 6px;font-weight:700}
 .row button{flex:1}
 .empty{text-align:center;color:#5b6b85;margin-top:40px}
 .msg{font-size:15px;color:#5b6b85;margin-top:8px}
+#pa{display:none}
+@media print{body>*:not(#pa){display:none!important}#pa{display:block!important;text-align:center}#pa img{max-width:100%;max-height:96vh}@page{margin:8mm}}
 </style>
 </head>
 <body>
@@ -72,9 +74,12 @@ label{display:block;margin:14px 0 6px;font-weight:700}
 <div class="sheet" id="view"><div class="in">
   <h2 id="vt"></h2><div class="msg" id="vp"></div><div class="msg" id="vn"></div>
   <img class="prev" id="vimg" alt="كارت الكشف" style="max-height:none">
+  <div class="row"><button id="vprint" class="sec">🖨️ طباعة / PDF</button><button id="vshare" class="sec">📤 مشاركة واتساب</button></div>
+  <div class="msg" id="vmsg"></div>
   <div class="row"><button id="vedit">تعديل</button><button class="sec" id="vclose">رجوع</button></div>
 </div></div>
 
+<div id="pa"><img id="pimg" alt=""></div>
 <script>
 (function(){
 var DB='customers.egypt.v1', ST='c', db, rows=[], editing=null, pendingBlob=null, keepBlob=null;
@@ -146,6 +151,32 @@ $('cam').onclick=function(){$('fcam').click()};$('gal').onclick=function(){$('fg
 $('fcam').onchange=picked;$('fgal').onchange=picked;
 $('save').onclick=save;$('cancel').onclick=function(){$('form').classList.remove('on')};
 $('del').onclick=del;
+
+function wrapT(c,t,x,y,w,lh){var words=String(t).split(/\s+/),line='',ys=y;words.forEach(function(wd){var tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w&&line){c.fillText(line,x,ys);line=wd;ys+=lh}else line=tt});if(line){c.fillText(line,x,ys);ys+=lh}return ys}
+function cardBlob(r){return new Promise(function(res,rej){
+  var u=URL.createObjectURL(r.photo),im=new Image();
+  im.onerror=function(){URL.revokeObjectURL(u);rej()};
+  im.onload=function(){var W=1200,pw=W-80,ph=Math.round(im.height*pw/im.width);
+    var cv=document.createElement('canvas');cv.width=W;
+    var c=cv.getContext('2d');c.direction='rtl';c.textAlign='right';
+    cv.height=2000;c.fillStyle='#fff';c.fillRect(0,0,W,2000);c.direction='rtl';c.textAlign='right';c.font='bold 52px sans-serif';
+    var y=40+60;c.fillStyle='#12335f';y=wrapT(c,r.name,W-40,y,W-80,64);
+    c.font='38px sans-serif';c.fillStyle='#333';
+    if(r.phone){c.direction='ltr';c.textAlign='right';c.fillText(r.phone,W-40,y);y+=52;c.direction='rtl'}
+    if(r.note){c.font='36px sans-serif';y=wrapT(c,r.note,W-40,y,W-80,50)}
+    y+=20;var top=y;var H=top+ph+40;
+    var cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;var d=cv2.getContext('2d');
+    d.fillStyle='#fff';d.fillRect(0,0,W,H);d.drawImage(cv,0,0,W,top,0,0,W,top);d.drawImage(im,40,top,pw,ph);
+    URL.revokeObjectURL(u);cv2.toBlob(function(b){b?res(b):rej()},'image/jpeg',0.9)}
+  im.src=u})}
+
+function vm(t){$('vmsg').textContent=t||''}
+$('vprint').onclick=function(){if(!editing)return;vm('بجهز الكارت…');cardBlob(editing).then(function(b){var p=$('pimg'),u=URL.createObjectURL(b);p.onload=function(){vm('');setTimeout(function(){window.print()},150)};p.src=u}).catch(function(){vm('معرفتش أجهز الكارت للطباعة')})};
+$('vshare').onclick=function(){if(!editing)return;var r=editing;vm('بجهز الكارت…');cardBlob(r).then(function(b){
+  var f=new File([b],'customer-card.jpg',{type:'image/jpeg'}),txt=r.name+(r.phone?' - '+r.phone:'');
+  if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:r.name,text:txt}).then(function(){vm('')},function(e){vm(e&&e.name==='AbortError'?'':'المشاركة ما تمتش')})}
+  var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='customer-card.jpg';document.body.appendChild(a);a.click();a.remove();
+  vm('المتصفح ما فتحش المشاركة. نزلت الكارت كصورة، ابعتها من المعرض على واتساب.')}).catch(function(){vm('معرفتش أجهز الكارت')})};
 $('vclose').onclick=function(){$('view').classList.remove('on')};$('vedit').onclick=function(){openForm(editing)};
 $('exp').onclick=exp;$('impb').onclick=function(){$('imp').click()};$('imp').onchange=imp;
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
